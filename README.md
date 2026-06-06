@@ -102,3 +102,7 @@ inspection-automation/
 - 실제 검수 결과는 로컬 `data/`와 `reports/`에 저장됩니다.
 - 공개 저장소에는 실제 장비 시리얼, 검수자명, 검수 이력, PDF 리포트를 포함하지 않습니다.
 - Windows 권한 또는 장치 드라이버 상태에 따라 일부 자동 진단 항목은 조회가 실패할 수 있습니다.
+
+## License / 라이선스
+
+MIT License. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요.
