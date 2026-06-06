@@ -2,20 +2,20 @@
 
 Windows 노트북 검수 과정을 자동 진단, 수동 체크, 최종 판정, 리포트 저장 흐름으로 정리한 PowerShell GUI 도구입니다.
 
-## Problem
+## Problem / 문제
 
 - 노트북 검수 시 모델명, 시리얼, CPU, RAM/SSD, 배터리, 장치 인식, 포트, 키보드 상태를 반복 확인해야 합니다.
 - 사람이 항목을 직접 기록하면 누락이나 판정 기준 차이가 생길 수 있습니다.
 - 검수 결과를 이력과 리포트로 남길 필요가 있습니다.
 
-## Solution
+## Solution / 해결 방법
 
 - 조회 가능한 하드웨어 정보는 자동 수집합니다.
 - 작업자가 직접 확인해야 하는 항목은 GUI에서 수동 체크합니다.
 - 자동 진단 결과와 수동 체크 결과를 합쳐 `합격 / 재검수 / 불합격`으로 판정합니다.
 - CSV 이력과 PDF 리포트를 저장합니다.
 
-## Tech Stack
+## Tech Stack / 기술 스택
 
 | Area | Stack |
 | --- | --- |
@@ -25,7 +25,7 @@ Windows 노트북 검수 과정을 자동 진단, 수동 체크, 최종 판정, 
 | Report | CSV, PDF print output |
 | Platform | Windows |
 
-## Skills
+## Skills / 구현 역량
 
 - PowerShell Windows Forms GUI 구성
 - WMI/CIM 기반 하드웨어 정보 수집
@@ -35,7 +35,7 @@ Windows 노트북 검수 과정을 자동 진단, 수동 체크, 최종 판정, 
 - PDF 출력 흐름 구성
 - 공개 저장소에서 실제 장비 정보 제외
 
-## Key Features
+## Key Features / 주요 기능
 
 - 검수 기본 정보 입력
 - 모델명, 시리얼, CPU, RAM/SSD 자동 수집
@@ -48,7 +48,7 @@ Windows 노트북 검수 과정을 자동 진단, 수동 체크, 최종 판정, 
 - CSV 이력 저장
 - PDF 리포트 출력
 
-## Judgment Rules
+## Judgment Rules / 판정 기준
 
 | Condition | Result |
 | --- | --- |
@@ -57,13 +57,13 @@ Windows 노트북 검수 과정을 자동 진단, 수동 체크, 최종 판정, 
 | 모든 항목이 `정상` | `합격` |
 | 배터리 효율 80% 미만 | `재검수` 기준 반영 |
 
-## Preview
+## Preview / 미리보기
 
 ![Notebook Inspection Automation GUI preview](docs/assets/inspection-automation-preview.svg)
 
 공개 저장소용 샘플 화면입니다. 실제 시리얼, 검수 이력, 리포트 파일은 포함하지 않았습니다.
 
-## Run
+## Run / 실행
 
 배치 파일 실행:
 
@@ -77,7 +77,7 @@ PowerShell 직접 실행:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\driver_gui.ps1
 ```
 
-## Output
+## Output / 출력
 
 ```text
 data/
@@ -87,7 +87,7 @@ reports/
 - `data/inspections.csv`: 검수 이력
 - `reports/`: PDF 출력 결과
 
-## Project Structure
+## Project Structure / 프로젝트 구조
 
 ```text
 inspection-automation/
@@ -97,7 +97,7 @@ inspection-automation/
 └── .gitignore
 ```
 
-## Safety
+## Safety / 안전 주의사항
 
 - 실제 검수 결과는 로컬 `data/`와 `reports/`에 저장됩니다.
 - 공개 저장소에는 실제 장비 시리얼, 검수자명, 검수 이력, PDF 리포트를 포함하지 않습니다.
