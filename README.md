@@ -1,77 +1,75 @@
 # Notebook Inspection Automation
 
-Windows 노트북 검수 과정을 자동 진단, 수동 체크, 최종 판정, 리포트 저장 흐름으로 정리한 PowerShell GUI 도구입니다.
-
-## Problem / 문제
-
-- 노트북 검수 시 모델명, 시리얼, CPU, RAM/SSD, 배터리, 장치 인식, 포트, 키보드 상태를 반복 확인해야 합니다.
-- 사람이 항목을 직접 기록하면 누락이나 판정 기준 차이가 생길 수 있습니다.
-- 검수 결과를 이력과 리포트로 남길 필요가 있습니다.
-
-## Solution / 해결 방법
-
-- 조회 가능한 하드웨어 정보는 자동 수집합니다.
-- 작업자가 직접 확인해야 하는 항목은 GUI에서 수동 체크합니다.
-- 자동 진단 결과와 수동 체크 결과를 합쳐 `합격 / 재검수 / 불합격`으로 판정합니다.
-- CSV 이력과 PDF 리포트를 저장합니다.
-
-## Tech Stack / 기술 스택
-
-| Area | Stack |
-| --- | --- |
-| Runtime | PowerShell |
-| GUI | Windows Forms |
-| Windows APIs | WMI/CIM, powercfg, device queries |
-| Report | CSV, PDF print output |
-| Platform | Windows |
-
-## Skills / 구현 역량
-
-- PowerShell Windows Forms GUI 구성
-- WMI/CIM 기반 하드웨어 정보 수집
-- `powercfg` 기반 배터리 리포트 분석
-- 자동 진단과 수동 체크를 결합한 판정 로직
-- CSV 이력 저장
-- PDF 출력 흐름 구성
-- 공개 저장소에서 실제 장비 정보 제외
-
-## Key Features / 주요 기능
-
-- 검수 기본 정보 입력
-- 모델명, 시리얼, CPU, RAM/SSD 자동 수집
-- 배터리 효율과 사이클 수 확인
-- Wi-Fi, 카메라, 스피커 장치 인식 확인
-- 키보드 입력 테스트
-- USB/HDMI/LAN/오디오잭/충전포트 체크
-- 자동 진단 결과 요약
-- 최종 판정 자동화
-- CSV 이력 저장
-- PDF 리포트 출력
-
-## Judgment Rules / 판정 기준
-
-| Condition | Result |
-| --- | --- |
-| 하나라도 `불량`이 있음 | `불합격` |
-| `불량`은 없고 `확인필요`가 있음 | `재검수` |
-| 모든 항목이 `정상` | `합격` |
-| 배터리 효율 80% 미만 | `재검수` 기준 반영 |
-
-## Preview / 미리보기
+Windows 노트북의 하드웨어 정보를 자동 수집하고 작업자의 수동 검수 결과를 합쳐 `합격`, `재검수`, `불합격`을 판정하는 PowerShell Windows Forms 도구입니다.
 
 ![Notebook Inspection Automation GUI preview](docs/assets/inspection-automation-preview.svg)
 
-공개 저장소용 샘플 화면입니다. 실제 시리얼, 검수 이력, 리포트 파일은 포함하지 않았습니다.
+## What I Built / 만든 것
+
+노트북 검수에서 반복되는 모델·시리얼·CPU·메모리·저장장치·배터리 확인을 자동화하고, 포트와 키보드처럼 사람이 직접 확인해야 하는 항목은 GUI에서 기록하도록 구성했습니다. 자동 진단과 수동 체크 결과는 하나의 판정과 리포트로 통합됩니다.
+
+## Inspection Flow / 검수 흐름
+
+```text
+기본 정보 입력
+    ↓
+WMI/CIM 하드웨어 자동 수집
+    ↓
+배터리 리포트 분석
+    ↓
+키보드·포트 수동 검사
+    ↓
+판정 규칙 적용
+    ↓
+CSV 이력 저장 / HTML 기반 PDF 출력
+```
+
+## Main Features / 주요 기능
+
+- 모델명, 시리얼, CPU, RAM, SSD 자동 수집
+- Wi-Fi, 카메라, 스피커 등 장치 인식 상태 확인
+- `powercfg /batteryreport`에서 설계 용량, 완충 용량, 효율, 사이클 수 분석
+- 별도 키보드 테스트 창에서 정상·확인 필요·불량 기록
+- USB, HDMI, LAN, 오디오, 충전 포트 검사
+- 자동 진단 결과와 작업자 체크 결과 통합
+- 검수 이력 CSV 저장과 목록 다시 불러오기
+- HTML 리포트 생성 후 PDF 인쇄 흐름 제공
+
+## Judgment Rules / 판정 규칙
+
+| 조건 | 결과 |
+| --- | --- |
+| 하나 이상의 `불량` 항목 | `불합격` |
+| 불량은 없지만 `확인필요` 항목 존재 | `재검수` |
+| 배터리 잔량 또는 효율이 80% 미만 | `재검수` |
+| 배터리 사이클이 500회 이상 | `재검수` |
+| 모든 항목 정상 | `합격` |
+
+## Development / 개발 방식
+
+- 조회 실패가 전체 검수를 중단하지 않도록 WMI/CIM, `powercfg`, 장치 조회를 안전 실행 함수로 감쌌습니다.
+- 자동으로 확인 가능한 항목과 작업자의 물리적 확인이 필요한 항목을 분리했습니다.
+- 판정 기준을 하나의 결과 계산 함수에 모아 화면 표시, CSV, PDF가 같은 결과를 사용하도록 했습니다.
+- HTML 출력 시 사용자 입력을 인코딩해 리포트에 안전하게 포함합니다.
+- 실제 시리얼, 검수자명, 검수 이력은 로컬 `data/`와 `reports/`에만 저장합니다.
+
+## Tech Stack / 기술 스택
+
+| 영역 | 기술 |
+| --- | --- |
+| Runtime | PowerShell |
+| GUI | Windows Forms |
+| System API | WMI/CIM, PnP device query, `powercfg` |
+| Output | CSV, HTML/PDF print |
+| Platform | Windows |
 
 ## Run / 실행
-
-배치 파일 실행:
 
 ```bat
 run_inspection_app.bat
 ```
 
-PowerShell 직접 실행:
+또는:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\driver_gui.ps1
@@ -80,29 +78,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\driver_gui.ps1
 ## Output / 출력
 
 ```text
-data/
+data/inspections.csv
 reports/
 ```
 
-- `data/inspections.csv`: 검수 이력
-- `reports/`: PDF 출력 결과
-
-## Project Structure / 프로젝트 구조
+## Repository Structure / 저장소 구조
 
 ```text
 inspection-automation/
 ├── driver_gui.ps1
 ├── run_inspection_app.bat
-├── README.md
-└── .gitignore
+├── docs/assets/
+└── README.md
 ```
 
-## Safety / 안전 주의사항
+## License
 
-- 실제 검수 결과는 로컬 `data/`와 `reports/`에 저장됩니다.
-- 공개 저장소에는 실제 장비 시리얼, 검수자명, 검수 이력, PDF 리포트를 포함하지 않습니다.
-- Windows 권한 또는 장치 드라이버 상태에 따라 일부 자동 진단 항목은 조회가 실패할 수 있습니다.
-
-## License / 라이선스
-
-MIT License. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요.
+MIT License
